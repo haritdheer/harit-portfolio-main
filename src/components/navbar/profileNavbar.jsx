@@ -3,16 +3,7 @@ import ReactDOM from "react-dom";
 import { useNavigate, useLocation } from "react-router-dom";
 import { LuGithub, LuLinkedin, LuMail, LuX, LuMenu, LuFileText } from "react-icons/lu";
 import useIsMobile from "../../utils/useIsMobile";
-
-const NAV_LINKS = [
-  { label: "HOME",       path: "/" },
-  { label: "ABOUT",      path: "/about" },
-  { label: "EXPERIENCE", path: "/experience" },
-  { label: "EDUCATION",  path: "/education" },
-  { label: "SKILLS",     path: "/skills" },
-  { label: "PROJECTS",   path: "/projects" },
-  { label: "CONTACT",    path: "/contact" },
-];
+import { NAV_LINKS, isActivePath } from "../../utils/navLinks";
 
 const LiveClock = () => {
   const [time, setTime] = useState("");
@@ -56,7 +47,7 @@ const Sep = () => (
   <div style={{ width: 1, height: 28, background: "rgba(0,212,255,0.1)", flexShrink: 0 }} />
 );
 
-const ProfileNavbar = () => {
+const ProfileNavbar = ({ onOpenTerminal }) => {
   const navigate  = useNavigate();
   const location  = useLocation();
   const isMobile  = useIsMobile();
@@ -131,7 +122,7 @@ const ProfileNavbar = () => {
           {!isMobile && (
             <div style={{ display: "flex", alignItems: "center", gap: "0.1rem", flex: 1, justifyContent: "center" }}>
               {NAV_LINKS.map((link) => {
-                const active = location.pathname === link.path;
+                const active = isActivePath(location.pathname, link.path);
                 return (
                   <button
                     key={link.label}
@@ -229,6 +220,25 @@ const ProfileNavbar = () => {
                   <span style={{ fontSize: "0.6rem", color: "#E2E8F0", fontWeight: 600 }}><LiveClock /></span>
                   <span style={{ fontSize: "0.45rem", color: "#00D4FF", letterSpacing: "0.1em" }}>SYNC_SECURE</span>
                 </div>
+                {onOpenTerminal && (
+                  <button
+                    onClick={onOpenTerminal}
+                    title="Open Terminal"
+                    style={{
+                      background: "rgba(0,212,255,0.07)",
+                      border: "1px solid rgba(0,212,255,0.28)",
+                      borderRadius: 3,
+                      cursor: "pointer",
+                      color: "#00D4FF",
+                      fontSize: "0.62rem",
+                      fontFamily: "'JetBrains Mono', monospace",
+                      padding: "0.2rem 0.4rem",
+                      lineHeight: 1,
+                    }}
+                  >
+                    &gt;_
+                  </button>
+                )}
                 <button
                   onClick={() => setMenuOpen(!menuOpen)}
                   style={{ color: "#00D4FF", background: "none", border: "none", cursor: "pointer", display: "flex", padding: 0 }}
@@ -262,7 +272,7 @@ const ProfileNavbar = () => {
           </div>
 
           {NAV_LINKS.map((link) => {
-            const active = location.pathname === link.path;
+            const active = isActivePath(location.pathname, link.path);
             return (
               <button
                 key={link.label}

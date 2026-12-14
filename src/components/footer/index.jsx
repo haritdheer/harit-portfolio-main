@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { LuGitBranch, LuActivity, LuZap } from "react-icons/lu";
+import { useNavigate, useLocation } from "react-router-dom";
 import useIsMobile from "../../utils/useIsMobile";
+import { NAV_LINKS, isActivePath } from "../../utils/navLinks";
 
 const BAR_COUNT = 14;
 
@@ -83,8 +85,65 @@ const VSep = () => (
   <div style={{ width: 1, height: 18, background: "rgba(0,212,255,0.12)", flexShrink: 0 }} />
 );
 
-const SiteFooter = ({ onOpenTerminal }) => {
+/* ─── Mobile bottom tab bar: every page one tap away ─────────── */
+const MobileTabBar = () => {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  return (
+    <nav
+      style={{
+        position: "fixed",
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        background: "rgba(3,12,26,0.97)",
+        borderTop: "1px solid rgba(0,212,255,0.2)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        display: "grid",
+        gridTemplateColumns: `repeat(${NAV_LINKS.length}, 1fr)`,
+        padding: "0.3rem 0.25rem calc(0.3rem + env(safe-area-inset-bottom))",
+      }}
+    >
+      {NAV_LINKS.map(({ short, path, icon: Icon }) => {
+        const active = isActivePath(pathname, path);
+        return (
+          <button
+            key={path}
+            onClick={() => navigate(path)}
+            aria-current={active ? "page" : undefined}
+            style={{
+              background: active ? "rgba(0,212,255,0.12)" : "none",
+              border: "none",
+              borderRadius: 4,
+              cursor: "pointer",
+              padding: "0.35rem 0",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 3,
+              color: active ? "#00D4FF" : "#8892B0",
+              fontFamily: "'JetBrains Mono', monospace",
+              minWidth: 0,
+            }}
+          >
+            <Icon size={17} style={active ? { filter: "drop-shadow(0 0 4px rgba(0,212,255,0.7))" } : undefined} />
+            <span style={{ fontSize: "0.52rem", fontWeight: active ? 700 : 400, letterSpacing: "0.02em", whiteSpace: "nowrap" }}>
+              {short}
+            </span>
+          </button>
+        );
+      })}
+    </nav>
+  );
+};
+
+const SiteFooter = () => {
   const isMobile = useIsMobile();
+
+  if (isMobile) return <MobileTabBar />;
 
   return (
     <footer
@@ -185,30 +244,6 @@ const SiteFooter = ({ onOpenTerminal }) => {
             <>
               <VSep />
               <span style={{ fontSize: "0.6rem", color: "#8892B0", whiteSpace: "nowrap" }}><UtcClock /></span>
-            </>
-          )}
-
-          {isMobile && onOpenTerminal && (
-            <>
-              <VSep />
-              <button
-                onClick={onOpenTerminal}
-                title="Open Terminal"
-                style={{
-                  background: "rgba(0,212,255,0.07)",
-                  border: "1px solid rgba(0,212,255,0.28)",
-                  borderRadius: 3,
-                  cursor: "pointer",
-                  color: "#00D4FF",
-                  fontSize: "0.62rem",
-                  fontFamily: "'JetBrains Mono', monospace",
-                  padding: "0.15rem 0.4rem",
-                  lineHeight: 1,
-                  letterSpacing: "0.04em",
-                }}
-              >
-                &gt;_
-              </button>
             </>
           )}
         </div>

@@ -198,7 +198,7 @@ const ProfileLayout = ({ children }) => {
       <CursorTrail />
 
       <div style={{ position: "relative", zIndex: 10 }}>
-        <ProfileNavbar />
+        <ProfileNavbar onOpenTerminal={isMobile ? () => setTermOpen(true) : undefined} />
       </div>
 
       <ScrollProgress mainRef={mainRef} />
@@ -209,7 +209,8 @@ const ProfileLayout = ({ children }) => {
           flex: 1,
           overflowY: "auto",
           overflowX: "hidden",
-          padding: isMobile ? "1.25rem 1rem 3.5rem" : "2rem 5rem 3.5rem",
+          // mobile: leave room for the fixed bottom tab bar
+          padding: isMobile ? "1.25rem 1rem calc(5rem + env(safe-area-inset-bottom))" : "2rem 5rem 3.5rem",
           position: "relative",
           zIndex: 10,
         }}
@@ -217,7 +218,7 @@ const ProfileLayout = ({ children }) => {
         {children}
       </main>
 
-      <SiteFooter onOpenTerminal={isMobile ? () => setTermOpen(true) : undefined} />
+      <SiteFooter />
 
       {!isMobile && <TerminalFAB onClick={() => setTermOpen(true)} />}
 
