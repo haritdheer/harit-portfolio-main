@@ -195,7 +195,7 @@ const ProfileNavbar = () => {
 
                 {!isTablet && (
                   <a
-                    href="https://drive.google.com/file/d/15MXMAXAUvigK-g5B7BrisIkGcdFNSVfZ/view?usp=sharing"
+                    href="https://drive.google.com/file/d/1kxlVL5QBN8aWWQAyn9F_wnL3_ooROtUc/view?usp=sharing"
                     target="_blank"
                     rel="noreferrer"
                     style={{
@@ -307,7 +307,7 @@ const ProfileNavbar = () => {
           </div>
 
           <a
-            href="https://drive.google.com/file/d/15MXMAXAUvigK-g5B7BrisIkGcdFNSVfZ/view?usp=sharing"
+            href="https://drive.google.com/file/d/1kxlVL5QBN8aWWQAyn9F_wnL3_ooROtUc/view?usp=sharing"
             target="_blank"
             rel="noreferrer"
             className="mc-btn"

@@ -9,8 +9,8 @@ const RECORDS = [
     institution: "GGSIPU",
     location: "New Delhi",
     url: "https://www.ipu.ac.in",
-    duration: "Jan 2021 — Jun 2024",
-    grade: "GPA: 9.36",
+    duration: "Nov 2020 — Jun 2024",
+    grade: "GPA: 9.36 / 10",
     achievement: "Academic Scholar",
     modules: [
       "Data Structures & Algorithms",

@@ -26,7 +26,7 @@ const NavbarRightComponents = ({ compos = [] }) => {
       <CustomButton
         onClick={() => {
           window.open(
-            "https://drive.google.com/file/d/15MXMAXAUvigK-g5B7BrisIkGcdFNSVfZ/view?usp=sharing",
+            "https://drive.google.com/file/d/1kxlVL5QBN8aWWQAyn9F_wnL3_ooROtUc/view?usp=sharing",
             "_blank"
           );
         }}
@@ -81,7 +81,7 @@ const NavbarRight = () => {
             <CustomButton
               onClick={() => {
                 window.open(
-                  "https://drive.google.com/file/d/15MXMAXAUvigK-g5B7BrisIkGcdFNSVfZ/view?usp=sharing",
+                  "https://drive.google.com/file/d/1kxlVL5QBN8aWWQAyn9F_wnL3_ooROtUc/view?usp=sharing",
                   "_blank"
                 );
               }}

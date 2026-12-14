@@ -6,11 +6,11 @@ import { DiscCanvas, useVisitorCount, SignalBars } from "../signal_dish";
 
 /* ─── Typewriter ─────────────────────────────────────────────── */
 const ROLES = [
-  "Full Stack Developer",
-  "AI Specialist",
-  "Cloud Architect",
-  "Software Engineer",
-  "AWS Practitioner",
+  "Full Stack Software Engineer",
+  "Java · Spring Boot Developer",
+  "Distributed Systems Engineer",
+  "React · TypeScript Developer",
+  "AI / LLM Integrations",
 ];
 
 const useTypewriter = (words, speed = 80, pause = 1800) => {
@@ -272,9 +272,9 @@ const Homepage = () => {
               </h2>
 
               <p style={{ fontSize: isMobile ? "0.74rem" : "0.76rem", color: "#8892B0", lineHeight: 1.8 }}>
-                Full Stack Developer &amp; AI Specialist building scalable
-                applications, intuitive interfaces, and robust backend systems.
-                Passionate about cloud architecture and the limits of what software can do.
+                Full Stack Software Engineer building production healthcare SaaS with
+                Java, Spring Boot, React and TypeScript — microservices, Apache Kafka and AWS,
+                with AI/LLM integration (Claude API, RAG).
               </p>
             </div>
 
@@ -345,7 +345,7 @@ const Homepage = () => {
         {[
           { label: "EXPERIENCE", value: "2+ yrs" },
           { label: "COMPANIES",  value: "3" },
-          { label: "TECH_STACK", value: "MERN+TS, Java+Spring Boot" },
+          { label: "TECH_STACK", value: "Java+Spring Boot, React+TS" },
           { label: "LOCATION",   value: "Bengaluru" },
         ].map(stat => (
           <div

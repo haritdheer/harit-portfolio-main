@@ -2,10 +2,14 @@ import React from "react";
 
 const AboutPageLeft = () => {
   const techStack = [
-    "React.js", "Next.js", "Node.js", "ExpressJS", "JavaScript",
-    "TypeScript", "Java", "Spring Boot", "C/C++", "GraphQL", "EJS",
-    "PostgreSQL", "MySQL", "MS-SQL", "Docker", "Kubernetes",
-    "OpenShift", "Azure", "Git", "Swagger", "Postman",
+    "Java 17", "Spring Boot", "TypeScript", "JavaScript", "SQL",
+    "Node.js", "Express.js", "Fastify", "REST APIs", "GraphQL",
+    "Microservices", "Apache Kafka", "API Gateway",
+    "React.js", "Next.js", "Redux Toolkit", "Tailwind CSS", "PWA",
+    "PostgreSQL", "MySQL", "MS SQL Server", "Redis", "DuckDB",
+    "AWS (EC2, S3)", "Docker", "Kubernetes", "Jenkins", "GitHub Actions",
+    "Prometheus", "Grafana", "ELK", "JWT / OAuth 2.0",
+    "Claude API", "RAG",
   ];
 
   return (
@@ -27,17 +31,18 @@ const AboutPageLeft = () => {
         </div>
         <div className="term-body" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <p style={{ fontSize: "0.82rem", lineHeight: 1.85, color: "#8892B0", margin: 0 }}>
-            Versatile developer with a Bachelor&apos;s in Information Technology, distinguished for collaborative
-            skills and a track record of independently delivering impactful results. Ample experience in
-            full-stack development, delivering well-documented, tested, and operable code.
+            Full Stack Software Engineer with <span style={{ color: "#00D4FF" }}>2+ years</span> of experience
+            building production healthcare SaaS with Java, Spring Boot, React and TypeScript. I build REST APIs
+            on a microservices, event-driven platform (Apache Kafka, API Gateway) on AWS, focused on secure,
+            scalable, reliable and fault-tolerant applications, with AI/LLM integration (Claude API, RAG).
           </p>
           <p style={{ fontSize: "0.82rem", lineHeight: 1.85, color: "#8892B0", margin: 0 }}>
-            Currently leading full-stack development for{" "}
-            <span style={{ color: "#00D4FF" }}>Medanta Healthcare</span> applications at{" "}
-            <span style={{ color: "#00D4FF" }}>THB / Sekhmet Technologies</span>.
-            Previously built{" "}
-            <span style={{ color: "#00D4FF" }}>DueDash</span> — a startup-investor platform — at Modgenics.
-            Efficient in collaborating and communicating new ideas and opinions across distributed teams.
+            Currently a Software Developer-I at{" "}
+            <span style={{ color: "#00D4FF" }}>THB / Sekhmet Technologies</span>, building backend
+            microservices and full-stack patient flows for a healthcare platform serving{" "}
+            <span style={{ color: "#00D4FF" }}>10 hospital branches</span>. Previously built 80+ REST
+            endpoints for{" "}
+            <span style={{ color: "#00D4FF" }}>DueDash</span>, a startup-investor platform, at Modgenics.
           </p>
         </div>
       </div>
@@ -67,6 +72,7 @@ const AboutPageLeft = () => {
           { key: "CURRENT_ROLE", val: "Software Developer-I @ THB" },
           { key: "EDUCATION",    val: "B.Tech IT — GGSIPU (GPA 9.36)" },
           { key: "AWARDS",       val: "4★ CodeChef · Academic Scholar" },
+          { key: "CERTIFICATION", val: "Meta Web Developer (with AI)" },
           { key: "PHONE",        val: "+91-8302305731" },
           { key: "EMAIL",        val: "haritdheer@gmail.com" },
         ].map((f) => (

@@ -63,6 +63,32 @@ const PROJECTS = [
     ],
   },
   {
+    id: "order-payment",
+    name: "Order Payment System",
+    description:
+      "Event-driven order-lifecycle backend. Kafka producers and consumers process inventory, order, payment and notification events asynchronously, with retries and a dead-letter queue for failed events — and idempotent, transactional payment handling so no order is ever charged twice.",
+    status: "ACTIVE",
+    branch: "main",
+    build: "passing",
+    stack: ["Java 17", "Spring Boot", "Apache Kafka", "PostgreSQL", "Redis", "Docker"],
+    year: "2026",
+    githubUrl: null,
+    liveUrl: null,
+    highlights: [
+      "Event-driven order lifecycle over Apache Kafka",
+      "Async inventory, order, payment & notification consumers",
+      "Retries + dead-letter queue (DLQ) for failed events",
+      "Idempotent, transactional payments — no duplicate charges",
+      "Redis caching · JWT RBAC · unit tests",
+    ],
+    log: [
+      { type: "ok",   text: "mvn verify — unit tests passing" },
+      { type: "ok",   text: "kafka topics: order, inventory, payment, notification" },
+      { type: "ok",   text: "DLQ consumer wired for failed events" },
+      { type: "ok",   text: "idempotency keys enforced on payment handler" },
+    ],
+  },
+  {
     id: "offline-map",
     name: "Offline-First No-Backend Mapping App",
     description:
@@ -125,10 +151,12 @@ const PROJECTS = [
     branch: "main",
     build: "passing",
     stack: ["JavaScript", "Node.js", "SQL", "EJS", "REST APIs", "Bitbucket CI"],
-    year: "Aug 2023 — Present",
+    year: "Jul 2023 — Jun 2024",
     githubUrl: null,
     liveUrl: "https://demo.duedash.app",
     highlights: [
+      "80+ REST endpoints on Node.js / Express.js",
+      "Powered 10+ investor dashboards",
       "Startup-investor deal management & financial tracking",
       "Dynamic dashboards with SSR via EJS + Node.js",
       "Real-time data rendering for investment tracking",

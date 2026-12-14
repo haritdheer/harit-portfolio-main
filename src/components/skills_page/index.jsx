@@ -6,43 +6,80 @@ const SKILL_CATEGORIES = [
   {
     label: "LANGUAGES",
     skills: [
+      { name: "Java (17)",   pct: 85 },
+      { name: "TypeScript",  pct: 88 },
       { name: "JavaScript",  pct: 94 },
-      { name: "TypeScript",  pct: 85 },
-      { name: "Java",        pct: 75 },
+      { name: "SQL",         pct: 85 },
       { name: "C / C++",     pct: 70 },
-      { name: "SQL",         pct: 82 },
-      { name: "HTML / CSS",  pct: 93 },
     ],
   },
   {
-    label: "FRAMEWORKS",
+    label: "BACKEND",
     skills: [
-      { name: "React.js",    pct: 94 },
-      { name: "Next.js",     pct: 80 },
-      { name: "Node.js",     pct: 88 },
-      { name: "ExpressJS",   pct: 87 },
-      { name: "Spring Boot", pct: 75 },
-      { name: "GraphQL",     pct: 68 },
-      { name: "Bootstrap",   pct: 85 },
+      { name: "Spring Boot",      pct: 85 },
+      { name: "Node.js",          pct: 88 },
+      { name: "Express.js",       pct: 87 },
+      { name: "Fastify",          pct: 78 },
+      { name: "RESTful APIs",     pct: 92 },
+      { name: "GraphQL",          pct: 68 },
+      { name: "Swagger / Postman", pct: 88 },
+    ],
+  },
+  {
+    label: "DISTRIBUTED SYSTEMS",
+    skills: [
+      { name: "Microservices",            pct: 82 },
+      { name: "Apache Kafka",             pct: 78 },
+      { name: "Event-Driven Architecture", pct: 80 },
+      { name: "API Gateway",              pct: 78 },
+      { name: "Retries / DLQ / Idempotency", pct: 80 },
+    ],
+  },
+  {
+    label: "FRONTEND",
+    skills: [
+      { name: "React.js",      pct: 94 },
+      { name: "Next.js",       pct: 80 },
+      { name: "Redux Toolkit", pct: 85 },
+      { name: "HTML / CSS / Tailwind", pct: 92 },
+      { name: "PWA",           pct: 80 },
     ],
   },
   {
     label: "DATABASES",
     skills: [
-      { name: "PostgreSQL",  pct: 80 },
-      { name: "MS-SQL",      pct: 75 },
-      { name: "MySQL",       pct: 82 },
+      { name: "PostgreSQL",    pct: 85 },
+      { name: "MySQL",         pct: 82 },
+      { name: "MS SQL Server", pct: 75 },
+      { name: "Redis",         pct: 78 },
+      { name: "DuckDB",        pct: 70 },
     ],
   },
   {
-    label: "DEVOPS & TOOLS",
+    label: "CLOUD & DEVOPS",
     skills: [
-      { name: "Git",         pct: 92 },
-      { name: "Docker",      pct: 78 },
-      { name: "Kubernetes",  pct: 60 },
-      { name: "OpenShift",   pct: 62 },
-      { name: "Azure Deploy",pct: 65 },
-      { name: "Swagger / Postman", pct: 88 },
+      { name: "AWS (EC2, S3)",         pct: 78 },
+      { name: "Docker",                pct: 80 },
+      { name: "Kubernetes",            pct: 62 },
+      { name: "Jenkins / GitHub Actions", pct: 78 },
+      { name: "Git / Bitbucket",       pct: 92 },
+    ],
+  },
+  {
+    label: "OBSERVABILITY & SECURITY",
+    skills: [
+      { name: "Prometheus / Grafana", pct: 75 },
+      { name: "ELK Stack",            pct: 70 },
+      { name: "JWT / OAuth 2.0",      pct: 85 },
+      { name: "RBAC",                 pct: 85 },
+    ],
+  },
+  {
+    label: "AI & GENERATIVE AI",
+    skills: [
+      { name: "LLM Integration (Claude API)", pct: 82 },
+      { name: "RAG / Embeddings",     pct: 75 },
+      { name: "Prompt Engineering",   pct: 82 },
     ],
   },
 ];
@@ -253,10 +290,10 @@ const SkillsPage = () => {
             {[
               { label: "4 STAR — CODECHEF",       status: "CERTIFIED",  when: "Sep 2021" },
               { label: "ACADEMIC SCHOLAR",         status: "CERTIFIED",  when: "GGSIPU, May 2024" },
-              { label: "FULL STACK (MERN)",        status: "ACTIVE",     when: "" },
-              { label: "AGILE — SCRUM / KANBAN",   status: "ACTIVE",     when: "" },
-              { label: "SOLID DESIGN PATTERNS",    status: "ACTIVE",     when: "" },
-              { label: "DATA MODELING",            status: "ACTIVE",     when: "" },
+              { label: "META WEB DEVELOPER (WITH AI)", status: "CERTIFIED", when: "Coursera · 26DM1YE4R7A8" },
+              { label: "AGILE / SCRUM · SDLC",     status: "ACTIVE",     when: "" },
+              { label: "DESIGN PATTERNS · SYSTEM DESIGN", status: "ACTIVE", when: "" },
+              { label: "UNIT & INTEGRATION TESTING", status: "ACTIVE",   when: "" },
             ].map((c) => (
               <div
                 key={c.label}
