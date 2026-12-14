@@ -98,13 +98,13 @@ const MobileTabBar = () => {
         left: 0,
         right: 0,
         zIndex: 50,
-        background: "rgba(3,12,26,0.97)",
-        borderTop: "1px solid rgba(0,212,255,0.2)",
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
+        // transparent strip — only the buttons themselves are visible
+        background: "transparent",
+        pointerEvents: "none",
         display: "grid",
         gridTemplateColumns: `repeat(${NAV_LINKS.length}, 1fr)`,
-        padding: "0.3rem 0.25rem calc(0.3rem + env(safe-area-inset-bottom))",
+        gap: 5,
+        padding: "0 0.5rem calc(0.6rem + env(safe-area-inset-bottom))",
       }}
     >
       {NAV_LINKS.map(({ short, path, icon: Icon }) => {
@@ -115,11 +115,16 @@ const MobileTabBar = () => {
             onClick={() => navigate(path)}
             aria-current={active ? "page" : undefined}
             style={{
-              background: active ? "rgba(0,212,255,0.12)" : "none",
-              border: "none",
-              borderRadius: 4,
+              pointerEvents: "auto",
+              // floating outline chip, fully transparent
+              background: "transparent",
+              border: `1px solid ${active ? "rgba(0,212,255,0.75)" : "rgba(0,212,255,0.25)"}`,
+              borderRadius: 12,
+              boxShadow: active ? "0 0 14px rgba(0,212,255,0.35)" : "none",
+              transform: active ? "translateY(-4px)" : "none",
+              transition: "transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease",
               cursor: "pointer",
-              padding: "0.35rem 0",
+              padding: "0.4rem 0",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
