@@ -758,8 +758,13 @@ export const StrikeCanvas = ({ width = 340, height = 230 }) => {
       });
     };
 
-    let t = 0, raf;
-    const draw = () => {
+    // `t` is measured in 60fps-frames of real elapsed time, not frames drawn,
+    // so the speed is the same on 60/120/144Hz screens and on slow devices.
+    const FRAME_MS = 1000 / 60;
+    let start = null, t = 0, raf = 0, visible = true;
+    const draw = (now = performance.now()) => {
+      if (start === null) start = now;
+      t = (now - start) / FRAME_MS;
       const cam = t * SCROLL;
       ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
       ctx.clearRect(0, 0, W, H);
@@ -849,12 +854,21 @@ export const StrikeCanvas = ({ width = 340, height = 230 }) => {
       ctx.restore();
       drawHud(t);
 
-      t++;
-      raf = requestAnimationFrame(draw);
+      raf = visible ? requestAnimationFrame(draw) : 0;
     };
 
+    // stop drawing while the panel is scrolled out of view; resume on return
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(draw);
+    });
+    io.observe(canvas);
+
     draw();
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, [width, height]);
 
   return (
