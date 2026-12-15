@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import PageHeader from "../page_header";
 import useIsMobile from "../../utils/useIsMobile";
-import { DiscCanvas, useVisitorCount, SignalBars } from "../signal_dish";
+import { useVisitorCount, SignalBars } from "../signal_dish";
+import StrikeCanvas from "../strike_canvas";
 
 const VisitorPanel = () => {
   const { display, status } = useVisitorCount();
@@ -18,7 +19,7 @@ const VisitorPanel = () => {
         <span className="term-dot" style={{ background: "#FF4444" }} />
         <span className="term-dot" style={{ background: "#F6C90E" }} />
         <span className="term-dot" style={{ background: "#00FF88" }} />
-        <span style={{ marginLeft: "0.5rem" }}>signal_dish.3d</span>
+        <span style={{ marginLeft: "0.5rem" }}>signal_station.3d</span>
         <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "0.4rem" }}>
           <span
             style={{
@@ -31,9 +32,9 @@ const VisitorPanel = () => {
         </span>
       </div>
 
-      {/* 3D disc animation */}
+      {/* strike animation */}
       <div style={{ background: "rgba(2,10,22,0.7)", borderBottom: "1px solid rgba(0,212,255,0.08)" }}>
-        <DiscCanvas />
+        <StrikeCanvas width={340} height={230} />
       </div>
 
       {/* stats row */}
