@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LuGithub, LuLinkedin, LuInstagram } from "react-icons/lu";
 import useIsMobile from "../../utils/useIsMobile";
-import { DiscCanvas, useVisitorCount, SignalBars } from "../signal_dish";
+import { useVisitorCount, SignalBars } from "../signal_dish";
+import StrikeCanvas from "../strike_canvas";
 
 /* ─── Typewriter ─────────────────────────────────────────────── */
 const ROLES = [
@@ -467,9 +468,9 @@ const SignalStation = ({ isMobile }) => {
             justifyContent: "center",
           }}
         >
-          <DiscCanvas width={340} height={230} />
+          <StrikeCanvas width={340} height={230} />
           <div style={{ fontSize: "0.52rem", color: "#3D5166", letterSpacing: "0.18em", paddingBottom: "0.75rem" }}>
-            SIGNAL_DISH · ACTIVE
+            RAFALE · STRIKE_FEED · LIVE
           </div>
         </div>
 
