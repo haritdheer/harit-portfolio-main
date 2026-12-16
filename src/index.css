@@ -146,6 +146,11 @@ p { color: #8892B0; }
   50%       { opacity: 0.6; box-shadow: 0 0 14px #00FF88; }
 }
 
+@keyframes skipHint {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 1; }
+}
+
 /* ─── Boot sequence ─── */
 .boot-screen {
   position: fixed;
